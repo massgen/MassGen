@@ -330,6 +330,26 @@ Requires Twitter API credentials. See `Twitter MCP Setup Guide <https://github.c
          TWITTER_USERNAME: "${TWITTER_USERNAME}"
          TWITTER_PASSWORD: "${TWITTER_PASSWORD}"
 
+Floo (Production Web Apps)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Floo lets agents build and run production web apps: hosting, Postgres, auth, scheduled jobs and storage, managed through its remote MCP server. Requires ``FLOO_KEY`` in your ``.env`` file (the server also supports OAuth sign-in). See the `Floo MCP guide <https://getfloo.com/docs/guides/mcp>`_ and the ready-to-run config ``massgen/configs/tools/mcp/floo_mcp_example.yaml``:
+
+.. code-block:: yaml
+
+   mcp_servers:
+     - name: "floo"
+       type: "streamable-http"
+       url: "https://api.getfloo.com/mcp"
+       headers:
+         Authorization: "Bearer ${FLOO_KEY}"
+
+.. code-block:: bash
+
+   massgen \
+     --config @examples/tools/mcp/floo_mcp_example.yaml \
+     "Create a Floo app for a small internal dashboard, plan a deploy, and show me the deploy status"
+
 Multiple MCP Servers
 --------------------
 

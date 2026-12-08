@@ -1,0 +1,34 @@
+# MassGen Configuration: Floo MCP Integration
+# Floo - build and run production web apps with your agent: hosting, Postgres,
+# auth, scheduled jobs and storage, managed through MCP.
+# Docs: https://getfloo.com/docs/guides/mcp
+#
+# Prerequisites:
+# 1. Get a Floo API key and set it in your .env file: FLOO_KEY="your_floo_key_here"
+#    (OAuth sign-in is also supported by the Floo MCP server itself.)
+# 2. Run: massgen --config @examples/tools/mcp/floo_mcp_example "Create a Floo app for a small internal dashboard, plan a deploy, and show me the deploy status"
+
+agents:
+  - id: "gpt5_nano_floo"
+    backend:
+      type: "openai"
+      model: "gpt-5-nano"
+      mcp_servers:
+        - name: "floo"
+          type: "streamable-http"
+          url: "https://api.getfloo.com/mcp"
+          headers:
+            Authorization: "Bearer ${FLOO_KEY}"
+    system_message: |
+      You are an AI assistant with access to Floo through MCP (Model Context Protocol) integration.
+
+      Floo tools are available via MCP sessions and will be called automatically by the system when needed.
+      Use them to list organizations and apps, create apps, plan and run deploys, read logs, and set environment variables.
+
+      Do not output tool call syntax or function declarations. Focus on answering the user's question clearly.
+
+      When users ask to build, deploy, or check on an app, report the app name, the deploy plan or status, and any next step the user needs to take.
+
+ui:
+  display_type: "textual_terminal"
+  logging_enabled: true
